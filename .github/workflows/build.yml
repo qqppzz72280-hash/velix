@@ -11,7 +11,7 @@ jobs:
         run: |
           xcrun -sdk iphoneos clang -arch arm64 -miphoneos-version-min=13.0 \
             -dynamiclib -fobjc-arc -O2 \
-            -framework Foundation -framework UIKit -framework QuartzCore \
+            -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics \
             -install_name @executable_path/Frameworks/Velix.dylib \
             Velix.m -o Velix.dylib
           codesign -f -s - Velix.dylib
